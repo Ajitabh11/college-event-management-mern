@@ -7,7 +7,13 @@ import eventRoutes from "./src/routes/eventRoutes.js";
 
 dotenv.config();
 const app = express();
-app.use(cors({ origin: ["http://localhost:5173" , "http://localhost:5174"] }));
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "https://college-event-frontend-pt5w.onrender.com"
+  ]
+}));
 app.use(express.json());
 
 app.get("/", (_req, res) => res.json({ message: "College Event API is running" }));
